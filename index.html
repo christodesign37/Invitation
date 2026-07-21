@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F8F0DD">
+<title>Neeharika & Sri Charan — Wedding Invitation</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================ -->
+<!-- SECTION 0 — LOADING SCREEN (Ceremonial Threshold) -->
+<!-- ============================================ -->
+<div id="loader">
+  <div class="loader-particles"></div>
+  <div class="loader-content">
+    <div class="diya">
+      <div class="diya-flame-wrap">
+        <img src="diya.png" alt="" class="diya-img">
+        <div class="diya-flame"></div>
+      </div>
+    </div>
+    <p class="loader-om">Om Sai Ram</p>
+    <p class="loader-sub">A sacred celebration awaits&hellip;</p>
+    <button id="enterBtn" class="gold-btn enter-btn" style="opacity:0; transform:translateY(20px);">
+      <span>Enter with Blessings</span>
+    </button>
+  </div>
+</div>
+
+<!-- Ambient floating petals + dust, used across sections -->
+<div class="petal-field" aria-hidden="true"></div>
+
+<!-- ============================================ -->
+<!-- BACKGROUND MUSIC -->
+<!-- ============================================ -->
+<audio id="music2" src="music2.mp3" preload="auto" loop></audio>
+<audio id="bellSound" src="music1.mp3" preload="auto"></audio>
+
+<!-- Mute/unmute control -->
+<button id="soundToggle" class="sound-toggle" aria-label="Toggle sound">
+  <svg class="icon-sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  <svg class="icon-sound-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+</button>
+
+<main id="invitation">
+
+  <!-- ============================================ -->
+  <!-- SECTION 1 — HERO OPENING EXPERIENCE -->
+  <!-- ============================================ -->
+  <section id="hero" class="section hero-section">
+    <div class="golden-glow"></div>
+
+    <div class="hero-sketch-wrap">
+      <div class="halo"></div>
+      <img src="sai-baba.png" alt="Sai Baba" class="sai-image" id="saiHeroImg">
+    </div>
+
+    <div class="bell bell-left">
+      <div class="bell-string"></div>
+      <img src="bells.png" alt="" class="bell-img bell-img-left">
+    </div>
+    <div class="bell bell-right">
+      <div class="bell-string"></div>
+      <img src="bells.png" alt="" class="bell-img bell-img-right">
+    </div>
+
+    <div class="hero-text">
+      <p class="om-line">Om Sai Ram</p>
+      <p class="blessing-line">With Sai Baba&rsquo;s blessings,<br>may your journey together be filled<br>with love, joy &amp; eternal happiness.</p>
+      <button id="openInvitationBtn" class="gold-btn">
+        <span>Step Inside</span>
+      </button>
+    </div></section>
+
+<!-- DIVIDER -->
+<div class="section-divider"><span class="divider-line"></span><span class="divider-glyph">&#10052;</span><span class="divider-line"></span></div>
+
+
+  <!-- ============================================ -->
+  <!-- SECTION 2 — SACRED INVITATION (Lotus Mandala) -->
+  <!-- ============================================ -->
+  <section id="invitation-reveal" class="section invitation-section">
+    <div class="invitation-container">
+      <div class="invitation-glow"></div>
+
+      <!-- Spinning lotus mandala -->
+      <div class="lotus-mandala">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="95" stroke="#D4AF37" stroke-width="0.5" opacity="0.3"/>
+          <circle cx="100" cy="100" r="75" stroke="#D4AF37" stroke-width="0.5" opacity="0.4"/>
+          <circle cx="100" cy="100" r="55" stroke="#D4AF37" stroke-width="0.5" opacity="0.5"/>
+          <circle cx="100" cy="100" r="35" stroke="#D4AF37" stroke-width="0.5" opacity="0.6"/>
+          <!-- 8 petal shapes -->
+          <g opacity="0.25">
+            <ellipse cx="100" cy="30" rx="12" ry="25" fill="#D4AF37"/>
+            <ellipse cx="100" cy="170" rx="12" ry="25" fill="#D4AF37"/>
+            <ellipse cx="30" cy="100" rx="25" ry="12" fill="#D4AF37"/>
+            <ellipse cx="170" cy="100" rx="25" ry="12" fill="#D4AF37"/>
+            <ellipse cx="50" cy="50" rx="18" ry="18" fill="#D4AF37" transform="rotate(45 50 50)"/>
+            <ellipse cx="150" cy="50" rx="18" ry="18" fill="#D4AF37" transform="rotate(-45 150 50)"/>
+            <ellipse cx="50" cy="150" rx="18" ry="18" fill="#D4AF37" transform="rotate(-45 50 150)"/>
+            <ellipse cx="150" cy="150" rx="18" ry="18" fill="#D4AF37" transform="rotate(45 150 150)"/>
+          </g>
+          <!-- Center -->
+          <circle cx="100" cy="100" r="15" fill="#D4AF37" opacity="0.3"/>
+          <circle cx="100" cy="100" r="8" fill="#D4AF37" opacity="0.5"/>
+        </svg>
+      </div>
+
+      <!-- Floating diyas around -->
+      <div class="floating-diyas">
+        <div class="floating-diya diya-tl"><img src="diya.png" alt=""></div>
+        <div class="floating-diya diya-tr"><img src="diya.png" alt=""></div>
+        <div class="floating-diya diya-bl"><img src="diya.png" alt=""></div>
+        <div class="floating-diya diya-br"><img src="diya.png" alt=""></div>
+      </div>
+
+      <div class="invitation-content">
+        <span class="invitation-kicker">With Divine Blessings</span>
+        <p class="invitation-line invitation-line-lead">Together with their families</p>
+        <div class="invitation-divider"><span></span><span class="invitation-divider-dot">&#10052;</span><span></span></div>
+        <p class="invitation-line">Request the honour of your presence<br>at their wedding celebrations.</p>
+      </div>
+    </div></section>
+
+<!-- DIVIDER -->
+<div class="section-divider"><span class="divider-line"></span><span class="divider-glyph">&#10052;</span><span class="divider-line"></span></div>
+
+
+  <!-- ============================================ -->
+  <!-- SECTION 3 — BRIDE & GROOM NAME REVEAL -->
+  <!-- ============================================ -->
+  <section id="names" class="section names-section">
+    <div class="ink-name-wrap">
+      <h1 class="ink-name" id="brideName">
+        <span class="gold-foil">Neeharika</span>
+      </h1>
+      <p class="parent-line">Daughter of<br>Nagaraju &amp; Sai Venkata Sailaja</p>
+    </div>
+
+    <div class="and-symbol">
+      <svg viewBox="0 0 120 60" class="knot-svg">
+        <path class="knot-path" d="M10,30 Q30,10 60,30 Q90,50 110,30" fill="none" stroke="#D4AF37" stroke-width="2"/>
+        <path class="knot-path" d="M10,30 Q30,50 60,30 Q90,10 110,30" fill="none" stroke="#D4AF37" stroke-width="2"/>
+        <circle cx="60" cy="30" r="6" fill="#D4AF37" class="knot-center"/>
+      </svg>
+    </div>
+
+    <div class="ink-name-wrap">
+      <h1 class="ink-name" id="groomName">
+        <span class="gold-foil">Sri Charan</span>
+      </h1>
+      <p class="parent-line">Son of<br>Rathna Kumar &amp; Radha Devi</p>
+    </div></section>
+
+<!-- DIVIDER -->
+<div class="section-divider"><span class="divider-line"></span><span class="divider-glyph">&#10052;</span><span class="divider-line"></span></div>
+
+
+  <!-- ============================================ -->
+  <!-- SECTION 4 — WEDDING MESSAGE -->
+  <!-- ============================================ -->
+  <section id="message" class="section message-section">
+    <div class="sai-watermark">
+      <img src="sai-baba.png" alt="" class="sai-watermark-img">
+    </div>
+    <div class="message-particles" id="messageParticles"></div>
+    <p class="message-line">Two souls,</p>
+    <p class="message-line">one beautiful journey,</p>
+    <p class="message-line">blessed forever.</p></section>
+
+<!-- DIVIDER -->
+<div class="section-divider"><span class="divider-line"></span><span class="divider-glyph">&#10052;</span><span class="divider-line"></span></div>
+
+
+  <!-- ============================================ -->
+  <!-- SECTION 5 — EVENT TIMELINE -->
+  <!-- ============================================ -->
+  <section id="timeline" class="section timeline-section">
+    <h2 class="section-title">Celebrations</h2>
+    <div class="countdown-wrap">
+      <div class="countdown-label">Days until the sacred union</div>
+      <div class="countdown-timer" id="countdownTimer">
+        <div class="countdown-unit"><span class="count-num" id="cdDays">--</span><span class="count-label">Days</span></div>
+        <div class="countdown-unit"><span class="count-num" id="cdHours">--</span><span class="count-label">Hours</span></div>
+        <div class="countdown-unit"><span class="count-num" id="cdMinutes">--</span><span class="count-label">Minutes</span></div>
+        <div class="countdown-unit"><span class="count-num" id="cdSeconds">--</span><span class="count-label">Seconds</span></div>
+      </div>
+    </div>
+    <div class="timeline-track">
+      <div class="timeline-line" id="timelineLine"></div>
+
+      <div class="timeline-card" data-event="gandham">
+        <div class="timeline-dot"></div>
+        <div class="event-icon">
+          <svg viewBox="0 0 48 48" width="32" height="32">
+            <circle cx="24" cy="24" r="20" fill="none" stroke="#D4AF37" stroke-width="1.5"/>
+            <circle cx="24" cy="24" r="12" fill="none" stroke="#D4AF37" stroke-width="1"/>
+            <circle cx="24" cy="24" r="4" fill="#D4AF37"/>
+          </svg>
+        </div>
+        <h3>Gandham Nalugu</h3>
+        <p class="event-date">29th August</p>
+        <p class="event-time">7:00 PM onwards</p>
+        <p class="event-venue">Achyuta Subramanyam<br>Kalyana Mandapam,<br>Nellore</p>
+      </div>
+
+      <div class="timeline-card" data-event="marriage">
+        <div class="timeline-dot"></div>
+        <div class="event-icon">
+          <svg viewBox="0 0 48 48" width="32" height="32">
+            <path d="M24,4 L28,18 L42,18 L31,26 L35,40 L24,32 L13,40 L17,26 L6,18 L20,18 Z" fill="none" stroke="#D4AF37" stroke-width="1.5"/>
+            <circle cx="24" cy="24" r="6" fill="#D4AF37" opacity="0.3"/>
+          </svg>
+        </div>
+        <h3>Marriage</h3>
+        <p class="event-date">30th August</p>
+        <p class="event-time">9:00 AM onwards</p>
+        <p class="event-venue">Achyuta Subramanyam<br>Kalyana Mandapam,<br>Nellore</p>
+      </div>
+    </div></section>
+
+<!-- DIVIDER -->
+<div class="section-divider"><span class="divider-line"></span><span class="divider-glyph">&#10052;</span><span class="divider-line"></span></div>
+
+
+  <!-- ============================================ -->
+  <!-- SECTION 6 — COUPLE ILLUSTRATION GRAND REVEAL -->
+  <!-- ============================================ -->
+  <section id="couple-reveal" class="section couple-section">
+    <div class="couple-empty-space">
+      <div class="golden-light-rise"></div>
+      <div class="couple-frame">
+        <div class="couple-sequence" id="coupleSequence">
+          <img src="photo1.jpg" alt="" class="couple-seq-img seq-1">
+          <img src="photo2.jpg" alt="" class="couple-seq-img seq-2">
+          <img src="couple-illustration.png" alt="Neeharika and Sri Charan illustrated portrait" class="couple-image seq-3">
+        </div>
+      </div>
+      <p class="forever-text" id="foreverText"></p>
+    </div></section>
+
+<!-- DIVIDER -->
+<div class="section-divider"><span class="divider-line"></span><span class="divider-glyph">&#10052;</span><span class="divider-line"></span></div>
+
+
+  <!-- ============================================ -->
+  <!-- SECTION 7 — MEMORIES GALLERY -->
+  <!-- ============================================ -->
+  <section id="gallery" class="section gallery-section">
+    <h2 class="section-title">Our Memories</h2>
+    <div class="polaroid-row">
+      <div class="polaroid rot-l" data-caption="Our Beginning">
+        <div class="polaroid-img-wrap">
+          <img src="photo1.jpg" alt="Our Beginning" class="polaroid-img">
+          <img src="photo2.jpg" alt="" class="polaroid-img-hover">
+        </div>
+        <p class="handwritten-caption">Our Beginning</p>
+      </div>
+      <div class="polaroid rot-r" data-caption="The Engagement">
+        <div class="polaroid-img-wrap">
+          <img src="photo2.jpg" alt="The Engagement" class="polaroid-img">
+          <img src="photo3.jpg" alt="" class="polaroid-img-hover">
+        </div>
+        <p class="handwritten-caption">The Engagement</p>
+      </div>
+      <div class="polaroid rot-l" data-caption="The Celebration">
+        <div class="polaroid-img-wrap">
+          <img src="photo3.jpg" alt="The Celebration" class="polaroid-img">
+          <img src="photo1.jpg" alt="" class="polaroid-img-hover">
+        </div>
+        <p class="handwritten-caption">The Celebration</p>
+      </div>
+    </div></section>
+
+<!-- DIVIDER -->
+<div class="section-divider"><span class="divider-line"></span><span class="divider-glyph">&#10052;</span><span class="divider-line"></span></div>
+
+
+  <!-- ============================================ -->
+  <!-- SECTION 8 — VENUE -->
+  <!-- ============================================ -->
+  <section id="venue" class="section venue-section">
+    <div class="venue-card">
+      
+      <div class="ornament-top">&#10052;</div>
+      <h2 class="section-title">Venue</h2>
+      <div class="venue-illustration">
+        <svg viewBox="0 0 200 120" class="mandapam-svg">
+          <path d="M20,100 L20,60 Q20,40 40,40 L60,40 L60,20 Q60,10 70,10 L130,10 Q140,10 140,20 L140,40 L160,40 Q180,40 180,60 L180,100 Z" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.6"/>
+          <rect x="70" y="40" width="60" height="60" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.4"/>
+          <path d="M70,40 L100,20 L130,40" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+          <circle cx="100" cy="70" r="15" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+        </svg>
+      </div>
+      <h3 class="venue-name">Achyuta Subramanyam<br>Kalyana Mandapam</h3>
+      <p class="venue-city">Nellore</p>
+      <div class="venue-help">
+        <p>Need help reaching us?</p>
+        <p class="venue-contact">Contact: +91 XXXXX XXXXX</p>
+      </div>
+      <a href="https://maps.app.goo.gl/PuJsS4W1mFXy14uK7?g_st=iw" target="_blank" rel="noopener" class="gold-btn map-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span>Guide Me There</span>
+      </a>
+    </div></section>
+
+<!-- DIVIDER -->
+<div class="section-divider"><span class="divider-line"></span><span class="divider-glyph">&#10052;</span><span class="divider-line"></span></div>
+
+
+  <!-- ============================================ -->
+  <!-- SECTION 9 — RSVP -->
+  <!-- ============================================ -->
+  <section id="rsvp" class="section rsvp-section">
+    <p class="rsvp-text">Your presence<br>will make our celebration<br>more memorable.</p>
+    <p class="rsvp-love">With love,</p>
+    <p class="rsvp-names">Neeharika &amp; Sri Charan</p>
+    <div class="rsvp-buttons">
+      <button class="gold-btn" id="confirmBtn">
+        <span class="btn-text">Bless Us With Your Presence</span>
+        <span class="btn-bloom"></span>
+      </button>
+      <button class="gold-btn gold-btn-outline" id="calendarBtn">
+        <span>Mark This Sacred Day</span>
+      </button>
+    </div>
+    <div class="rsvp-message-field" id="rsvpMessageField" style="display:none;">
+      <textarea id="blessingMessage" placeholder="Leave a blessing for the couple..." rows="3"></textarea>
+      <button class="gold-btn" id="sendBlessingBtn"><span>Send Blessing</span></button>
+    </div></section>
+
+<!-- DIVIDER -->
+<div class="section-divider"><span class="divider-line"></span><span class="divider-glyph">&#10052;</span><span class="divider-line"></span></div>
+
+
+  <!-- ============================================ -->
+  <!-- SECTION 10 — FINAL BLESSING -->
+  <!-- ============================================ -->
+  <section id="final-blessing" class="section final-section">
+    <div class="halo halo-final"></div>
+    <img src="sai-baba.png" alt="Sai Baba" class="sai-image sai-image-final">
+    <div class="final-diyas" id="finalDiyas">
+      <div class="diya-wrap" data-order="1">
+        <img src="diya.png" alt="" class="mini-diya-img">
+        <div class="diya-flame-small"></div>
+      </div>
+      <div class="diya-wrap" data-order="2">
+        <img src="diya.png" alt="" class="mini-diya-img">
+        <div class="diya-flame-small"></div>
+      </div>
+      <div class="diya-wrap" data-order="3">
+        <img src="diya.png" alt="" class="mini-diya-img">
+        <div class="diya-flame-small"></div>
+      </div>
+    </div>
+    <p class="final-text">With Sai Baba&rsquo;s blessings,<br>a beautiful forever begins.</p>
+    <div class="share-blessing">
+      <button class="gold-btn" id="shareBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span>Share This Blessing</span>
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Lightbox overlay -->
+<div id="lightbox" class="lightbox">
+  <div class="lightbox-backdrop"></div>
+  <div class="lightbox-content">
+    <img src="" alt="" class="lightbox-img" id="lightboxImg">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
